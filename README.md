@@ -1,0 +1,59 @@
+# Pre-Flight Engineering & Quality Assurance System
+
+A reusable, evidence-driven quality system for reviewing software before release or platform submission. It provides structured engineering gates, risk-based testing, remediation guidance, and auditable release decisions.
+
+## Initial capability: ChatGPT app/plugin submission readiness
+
+The `prepare-plugin-submission` skill audits a ChatGPT integration, determines which current OpenAI integration path applies, checks technical and operational readiness, helps remediate issues, and produces a submission-readiness report.
+
+It deliberately distinguishes:
+- **Apps SDK / MCP apps** — tool and UI integrations built on the current Apps SDK and MCP conventions.
+- **GPT Actions** — GPT integrations described by an OpenAPI schema and configured with supported authentication.
+- **Legacy ChatGPT plugins** — historical plugin format; availability and submission status must be verified against current official OpenAI documentation rather than assumed.
+
+This repository is a quality-assurance toolkit, not a guarantee of acceptance by OpenAI or any other platform.
+
+## Repository layout
+
+```text
+.
+├── README.md
+├── LICENSE
+├── CONTRIBUTING.md
+├── .gitignore
+├── skills/
+│   └── prepare-plugin-submission/
+│       ├── SKILL.md
+│       └── references/
+│           ├── submission-checklist.md
+│           └── report-template.md
+└── scripts/
+    └── validate_openapi.py
+```
+
+## Quick start
+
+1. Read [the skill instructions](skills/prepare-plugin-submission/SKILL.md).
+2. Apply the [submission checklist](skills/prepare-plugin-submission/references/submission-checklist.md).
+3. Copy the [report template](skills/prepare-plugin-submission/references/report-template.md) for each audit.
+4. For OpenAPI-based integrations, run:
+
+   ```bash
+   python3 scripts/validate_openapi.py path/to/openapi.yaml
+   ```
+
+   Install PyYAML to validate YAML files: `python3 -m pip install pyyaml`. JSON files use the Python standard library.
+
+## Quality principles
+
+- Verify the current platform requirements before applying them.
+- Inspect before changing; preserve the existing architecture.
+- Prefer small, testable, reversible fixes.
+- Never invent credentials, legal claims, privacy promises, support contacts, or platform approval.
+- Test authorization and tenant boundaries, not only happy paths.
+- Never perform real payments or destructive production operations during an audit.
+- Report what was tested, what was not tested, and what evidence supports each conclusion.
+
+## Status
+
+The repository starts with the ChatGPT app/plugin pre-flight workflow. Additional quality gates can be added as independent skills and scripts without weakening existing checks.
