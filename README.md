@@ -72,6 +72,8 @@ This repository is a quality-assurance toolkit, not a guarantee of acceptance by
 
 The repository starts with the ChatGPT app/plugin pre-flight workflow. Additional quality gates can be added as independent skills and scripts without weakening existing checks.
 
+See the [initial submission review](reports/initial-review.md) for the evidence-based status and remaining human gates.
+
 ## OpenAI plugin package
 
 The repository is also prepared as a **portable, skills-only Agent Plugins package**. The root `plugin.json` describes the package and the seven workflows are discovered from `skills/`. No MCP server is bundled.
