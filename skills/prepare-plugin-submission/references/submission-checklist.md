@@ -102,3 +102,15 @@ Use this checklist only after identifying the integration type. Mark each item P
 - [ ] UNABLE TO ASSESS
 
 A checklist is not proof by itself. Every PASS should cite an inspected file, executed test, observed behavior, or official documentation source.
+
+## Current public Agent Plugins workflow
+
+- [ ] Use the portable root `plugin.json` manifest and current Agent Plugins schema.
+- [ ] Keep skills in root `skills/<skill-name>/SKILL.md`; include all referenced support files.
+- [ ] Keep optional MCP configuration in root `mcp.json`; validate public HTTPS and supported OAuth configuration if present.
+- [ ] Exclude local-only hooks, app-reference files, credentials, local environment files, test reports, and unrelated repository files from the public ZIP.
+- [ ] Include valid logo/composer assets where required and verify all manifest paths.
+- [ ] For skills-only submissions, do not create MCP review cases or a demo recording unless the dashboard specifically requests them.
+- [ ] Verify publisher identity and support contact details in the dashboard.
+- [ ] Upload the ZIP, review automated checks, correct required findings, submit for review, and publish only after approval.
+
