@@ -36,7 +36,9 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           args=()
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.create_issues }}" == "true" ]]; then
+          if [[ "${{ github.event_name }}" == "push" || "${{ github.event_name }}" == "schedule" ]]; then
+            args+=(--create-issues)
+          elif [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.create_issues }}" == "true" ]]; then
             args+=(--create-issues)
           fi
           python scripts/qa_orchestrator.py --output-dir dist --report-dir reports "${args[@]}"
