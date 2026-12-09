@@ -98,8 +98,8 @@ def validate_tree(root: Path) -> list[dict[str, str]]:
             findings.append(finding("BLOCKER", "ICON_TOO_LARGE", f"{key} exceeds the 5 MiB asset limit.", asset_ref))
         if asset_path.suffix.lower() == ".svg":
             svg = asset_path.read_text(encoding="utf-8")
-            viewbox = re.search(r'viewBox=["\\']([0-9. -]+)["\\']', svg)
-            dimensions = re.search(r'width=["\\']([0-9.]+)(?:px)?["\\'].*height=["\\']([0-9.]+)(?:px)?["\\']', svg, re.S)
+            viewbox = re.search(r"""viewBox=["']([0-9. -]+)["']""", svg)
+            dimensions = re.search(r"""width=["']([0-9.]+)(?:px)?["'].*height=["']([0-9.]+)(?:px)?["']""", svg, re.S)
             valid_square = False
             if viewbox:
                 values = [float(part) for part in viewbox.group(1).split()]
