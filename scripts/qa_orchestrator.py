@@ -100,7 +100,7 @@ def validate_tree(root: Path) -> list[dict[str, str]]:
         if not meta.get("description"):
             findings.append(finding("BLOCKER", "SKILL_DESCRIPTION", "Skill description is missing.", rel))
         elif len(meta["description"]) > 1024:
-            findings.append(finding("BLOCKER", "SKILL_DESCRIPTION_LENGTH", "Skill description exceeds 1024 characters.", rel)
+            findings.append(finding("BLOCKER", "SKILL_DESCRIPTION_LENGTH", "Skill description exceeds 1024 characters.", rel))
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", meta.get("name", "")):
             findings.append(finding("BLOCKER", "SKILL_NAME_FORMAT", "Skill name must use lowercase kebab-case.", rel))
         for pattern in SECRET_PATTERNS:
