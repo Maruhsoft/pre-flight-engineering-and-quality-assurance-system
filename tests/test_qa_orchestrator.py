@@ -20,6 +20,9 @@ class OrchestratorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "skills" / "sample-skill").mkdir(parents=True)
+            (root / "assets").mkdir()
+            (root / "assets" / "logo.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"></svg>')
+            (root / "assets" / "composer-icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"></svg>')
             (root / "plugin.json").write_text(json.dumps({
                 "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
                 "name": "sample-plugin", "version": "1.0.0", "description": "Sample",
@@ -27,7 +30,8 @@ class OrchestratorTests(unittest.TestCase):
                 "extensions": {"com.openai": {"interface": {
                     "displayName": "Sample Plugin", "shortDescription": "Sample tools",
                     "longDescription": "A sample plugin.", "developerName": "Example",
-                    "category": "Developer Tools"
+                    "category": "Developer Tools", "logo": "./assets/logo.svg",
+                    "composerIcon": "./assets/composer-icon.svg"
                 }}}
             }))
             (root / "skills" / "sample-skill" / "SKILL.md").write_text(
