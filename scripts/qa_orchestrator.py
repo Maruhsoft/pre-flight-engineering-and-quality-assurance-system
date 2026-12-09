@@ -136,6 +136,11 @@ def build_package(root: Path, output_dir: Path) -> Path:
         for item in sorted(skills.rglob("*")):
             if item.is_file() and not item.is_symlink():
                 zf.write(item, item.relative_to(root).as_posix())
+        assets = root / "assets"
+        if assets.is_dir():
+            for item in sorted(assets.rglob("*")):
+                if item.is_file() and not item.is_symlink():
+                    zf.write(item, item.relative_to(root).as_posix())
     return archive
 
 
