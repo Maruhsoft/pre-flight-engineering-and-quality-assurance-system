@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Maruhsoft Engineering QA</title>
+  <desc id="desc">A shield and check mark representing engineering quality assurance.</desc>
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="#172033"/>
+  <path d="M256 91 386 139v104c0 91-54 151-130 190-76-39-130-99-130-190V139z" fill="none" stroke="#E7EEF8" stroke-width="27" stroke-linejoin="round"/>
+  <path d="m184 257 48 48 100-108" fill="none" stroke="#38BDF8" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
