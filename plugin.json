@@ -26,7 +26,9 @@
         "longDescription": "A practical toolkit of seven reusable engineering workflows. Audit ChatGPT app and plugin submissions, assess deployment safety, review application security, validate API contracts, improve automated tests, assess production operations, and enforce evidence-based release gates. Produces findings, remediation guidance, test evidence, and readiness decisions. This package provides instructions and local validation helpers; it does not deploy services, perform external security scans, or guarantee platform approval.",
         "developerName": "Maruhsoft",
         "category": "Developer Tools",
-        "websiteURL": "https://github.com/Maruhsoft/pre-flight-engineering-and-quality-assurance-system"
+        "websiteURL": "https://github.com/Maruhsoft/pre-flight-engineering-and-quality-assurance-system",
+        "logo": "./assets/logo.svg",
+        "composerIcon": "./assets/composer-icon.svg"
       }
     }
   }
