@@ -44,6 +44,20 @@ Create a requirements ledger with:
 
 For OpenAI-specific requirements, verify the current docs for the selected integration type. Do not treat historical plugin manifests, review processes, or directory submission flows as current without confirmation.
 
+### Current Agent Plugins package and submission flow
+
+For new public submissions, first check the current official Plugin documentation. The current portable package format uses a root `plugin.json` with the Agent Plugins schema. Portable packages discover skills under root `skills/` and an optional remote MCP configuration from root `mcp.json`. Treat `.codex-plugin/plugin.json` as a compatibility overlay, not the preferred new portable manifest.
+
+- Validate the root manifest identity, semantic version, author, description, repository, license, and supported OpenAI listing metadata.
+- Validate skill folder names and each `SKILL.md` frontmatter; ensure supporting references and assets exist and remain inside the package.
+- Keep package files limited to the components required for distribution. Exclude local configuration, CI files, reports, tests, and repository-only documentation from the submission ZIP.
+- Include required listing assets where applicable. Check SVG square dimensions and size limits; ensure every manifest asset path resolves inside the ZIP.
+- For MCP-backed packages, inspect `mcp.json`, public HTTPS endpoint, transport, supported authentication mode, OAuth endpoints, and absence of embedded secrets. Public remote MCP submissions do not accept fixed API keys or bearer tokens.
+- Do not include lifecycle hooks or app-reference files in a public ZIP when the current submission guide marks them ineligible.
+- A skills-only package does not need an MCP server, MCP review test cases, or an MCP demo recording. Do not invent these materials.
+- Follow the current dashboard flow: upload ZIP, review automated metadata and skill findings, correct required issues and upload a new ZIP, complete applicable review details and attestations, submit for review, then publish only after approval.
+- Keep publisher verification, support contact details, reviewer-only credentials, and legal/policy attestations as explicit human checks. Never fabricate them or put private reviewer credentials in the ZIP.
+
 ### Phase 3 — Technical audit
 
 Inspect the relevant areas below. Tailor checks to the integration type; do not mechanically impose irrelevant requirements.
