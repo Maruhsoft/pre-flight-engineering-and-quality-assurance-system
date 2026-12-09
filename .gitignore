@@ -17,3 +17,8 @@ secrets/
 .DS_Store
 .idea/
 .vscode/
+
+# Generated package and QA output
+dist/
+reports/qa-report.json
+reports/qa-report.md
