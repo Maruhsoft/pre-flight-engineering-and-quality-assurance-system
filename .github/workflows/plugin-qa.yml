@@ -1,0 +1,53 @@
+name: Plugin QA and package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      create_issues:
+        description: Create GitHub issues for blocker/high findings
+        required: false
+        type: boolean
+        default: false
+  schedule:
+    - cron: "23 7 * * 1"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run orchestrator tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate and package plugin
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          args=()
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.create_issues }}" == "true" ]]; then
+            args+=(--create-issues)
+          fi
+          python scripts/qa_orchestrator.py --output-dir dist --report-dir reports "${args[@]}"
+      - name: Upload plugin ZIP and QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: maruhsoft-engineering-qa-package-and-report
+          path: |
+            dist/*.zip
+            reports/qa-report.md
+            reports/qa-report.json
+          if-no-files-found: warn
+          retention-days: 30
