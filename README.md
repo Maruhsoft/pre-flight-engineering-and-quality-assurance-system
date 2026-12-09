@@ -83,6 +83,6 @@ python -m unittest discover -s tests -v
 python scripts/qa_orchestrator.py --output-dir dist --report-dir reports
 ```
 
-The ZIP contains only `plugin.json` and `skills/`; the QA scripts, tests, reports, and repository documentation are excluded. The GitHub Actions workflow runs the tests and package checks on pushes, pull requests, and a weekly schedule. A manually triggered run can optionally open non-duplicate GitHub issues for BLOCKER/HIGH findings.
+The ZIP contains `plugin.json`, `skills/`, and the declared `assets/`; the QA scripts, tests, reports, and repository documentation are excluded. The GitHub Actions workflow runs the tests and package checks on pushes, pull requests, and a weekly schedule. A manually triggered run can optionally open non-duplicate GitHub issues for BLOCKER/HIGH findings.
 
 See [SUBMISSION-READINESS.md](SUBMISSION-READINESS.md) for the exact dashboard steps and human prerequisites. The generated ZIP is a draft package, not an approved submission. Publisher verification, support contact details, any applicable policy URLs, dashboard category selection, OpenAI automated checks, and human review remain outside repository automation.
