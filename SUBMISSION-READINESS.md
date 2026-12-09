@@ -1,6 +1,6 @@
 # OpenAI Plugin Submission Readiness
 
-This repository now contains a portable, skills-only Agent Plugins package. The package builder includes only the root `plugin.json` and `skills/` tree in the upload ZIP; engineering scripts, tests, repository documentation, and CI configuration stay outside the public package.
+This repository now contains a portable, skills-only Agent Plugins package. The package builder includes the root `plugin.json`, `skills/` tree, and declared `assets/` in the upload ZIP; engineering scripts, tests, repository documentation, and CI configuration stay outside the public package.
 
 ## Current package identity
 
