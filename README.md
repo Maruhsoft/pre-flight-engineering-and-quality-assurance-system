@@ -71,3 +71,18 @@ This repository is a quality-assurance toolkit, not a guarantee of acceptance by
 ## Status
 
 The repository starts with the ChatGPT app/plugin pre-flight workflow. Additional quality gates can be added as independent skills and scripts without weakening existing checks.
+
+## OpenAI plugin package
+
+The repository is also prepared as a **portable, skills-only Agent Plugins package**. The root `plugin.json` describes the package and the seven workflows are discovered from `skills/`. No MCP server is bundled.
+
+Build and test the distributable ZIP locally:
+
+```bash
+python -m unittest discover -s tests -v
+python scripts/qa_orchestrator.py --output-dir dist --report-dir reports
+```
+
+The ZIP contains only `plugin.json` and `skills/`; the QA scripts, tests, reports, and repository documentation are excluded. The GitHub Actions workflow runs the tests and package checks on pushes, pull requests, and a weekly schedule. A manually triggered run can optionally open non-duplicate GitHub issues for BLOCKER/HIGH findings.
+
+See [SUBMISSION-READINESS.md](SUBMISSION-READINESS.md) for the exact dashboard steps and human prerequisites. The generated ZIP is a draft package, not an approved submission. Publisher verification, support contact details, any applicable policy URLs, dashboard category selection, OpenAI automated checks, and human review remain outside repository automation.
