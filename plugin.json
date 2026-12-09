@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "maruhsoft-engineering-qa",
+  "version": "0.2.0",
+  "description": "A coordinated suite of engineering quality skills for plugin submission, security, API contracts, testing, deployment, production readiness, and release governance.",
+  "author": {
+    "name": "Maruhsoft"
+  },
+  "repository": "https://github.com/Maruhsoft/pre-flight-engineering-and-quality-assurance-system",
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "quality-assurance",
+    "security",
+    "api-validation",
+    "testing",
+    "deployment",
+    "production-readiness",
+    "release-engineering"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Maruhsoft Engineering QA",
+        "shortDescription": "Engineering QA skills",
+        "longDescription": "A practical toolkit of seven reusable engineering workflows. Audit ChatGPT app and plugin submissions, assess deployment safety, review application security, validate API contracts, improve automated tests, assess production operations, and enforce evidence-based release gates. Produces findings, remediation guidance, test evidence, and readiness decisions. This package provides instructions and local validation helpers; it does not deploy services, perform external security scans, or guarantee platform approval.",
+        "developerName": "Maruhsoft",
+        "category": "Developer Tools",
+        "websiteURL": "https://github.com/Maruhsoft/pre-flight-engineering-and-quality-assurance-system"
+      }
+    }
+  }
+}
