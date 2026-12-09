@@ -2,6 +2,20 @@
 
 A reusable, evidence-driven quality system for reviewing software before release or platform submission. It provides structured engineering gates, risk-based testing, remediation guidance, and auditable release decisions.
 
+## Skills
+
+Each skill is independently usable and can be combined into a release workflow:
+
+| Skill | Purpose |
+|---|---|
+| [prepare-plugin-submission](skills/prepare-plugin-submission/SKILL.md) | Review ChatGPT apps, GPT Actions, and legacy plugin integrations for submission readiness. |
+| [pre-deployment-audit](skills/pre-deployment-audit/SKILL.md) | Check a specific release candidate and deployment plan before rollout. |
+| [security-review](skills/security-review/SKILL.md) | Review application security, trust boundaries, and exploitable risks. |
+| [api-contract-validation](skills/api-contract-validation/SKILL.md) | Validate API schemas, implementation drift, and compatibility. |
+| [automated-test-coverage](skills/automated-test-coverage/SKILL.md) | Improve meaningful tests around critical behavior and regressions. |
+| [production-readiness](skills/production-readiness/SKILL.md) | Assess operational reliability, observability, recovery, and support. |
+| [release-quality-gates](skills/release-quality-gates/SKILL.md) | Define and enforce auditable CI/release checks. |
+
 ## Initial capability: ChatGPT app/plugin submission readiness
 
 The `prepare-plugin-submission` skill audits a ChatGPT integration, determines which current OpenAI integration path applies, checks technical and operational readiness, helps remediate issues, and produces a submission-readiness report.
