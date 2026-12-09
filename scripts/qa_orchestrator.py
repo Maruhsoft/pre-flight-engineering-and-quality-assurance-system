@@ -80,6 +80,35 @@ def validate_tree(root: Path) -> list[dict[str, str]]:
             findings.append(finding("BLOCKER", "LISTING_LENGTH", f"{key} exceeds {limit} characters ({len(value)}).", "plugin.json"))
     if interface.get("category") and interface["category"] != "Developer Tools":
         findings.append(finding("MEDIUM", "CATEGORY_CONFIRMATION", "Confirm that the selected category exactly matches an available dashboard category.", "plugin.json"))
+    for key in ("logo", "composerIcon"):
+        asset_ref = interface.get(key)
+        if not isinstance(asset_ref, str) or not asset_ref.startswith("./"):
+            findings.append(finding("BLOCKER", "ICON_REFERENCE", f"{key} must reference a packaged ./assets/ file.", "plugin.json"))
+            continue
+        asset_path = (root / asset_ref[2:]).resolve()
+        try:
+            asset_path.relative_to(root.resolve())
+        except ValueError:
+            findings.append(finding("BLOCKER", "ICON_PATH_ESCAPE", f"{key} points outside the package root.", "plugin.json"))
+            continue
+        if not asset_path.is_file():
+            findings.append(finding("BLOCKER", "ICON_MISSING", f"Referenced {key} file does not exist: {asset_ref}.", "plugin.json"))
+            continue
+        if asset_path.stat().st_size > 5 * 1024 * 1024:
+            findings.append(finding("BLOCKER", "ICON_TOO_LARGE", f"{key} exceeds the 5 MiB asset limit.", asset_ref))
+        if asset_path.suffix.lower() == ".svg":
+            svg = asset_path.read_text(encoding="utf-8")
+            viewbox = re.search(r'viewBox=["\\']([0-9. -]+)["\\']', svg)
+            dimensions = re.search(r'width=["\\']([0-9.]+)(?:px)?["\\'].*height=["\\']([0-9.]+)(?:px)?["\\']', svg, re.S)
+            valid_square = False
+            if viewbox:
+                values = [float(part) for part in viewbox.group(1).split()]
+                valid_square = len(values) == 4 and values[2] >= 48 and values[3] >= 48 and values[2] == values[3]
+            elif dimensions:
+                width, height = map(float, dimensions.groups())
+                valid_square = width >= 48 and height >= 48 and width == height
+            if "<svg" not in svg or not valid_square:
+                findings.append(finding("BLOCKER", "SVG_ICON_DIMENSIONS", f"{key} must be a square SVG at least 48 by 48 pixels.", asset_ref))
     if not interface.get("privacyPolicyURL"):
         findings.append(finding("MEDIUM", "PRIVACY_URL_UNSET", "No privacy policy URL is declared; confirm whether one is required for this listing and provide an accurate public policy if applicable.", "plugin.json"))
 
